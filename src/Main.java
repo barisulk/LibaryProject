@@ -14,24 +14,24 @@ public class Main {
         List<User> users = new ArrayList<>();
         List<Librarian> librarians = new ArrayList<>();
 
-        // Basit bir kütüphaneci tanımlayalım
+        //Libarian User
         librarians.add(new Librarian("admin", "admin", "lib@kutu.com", "1234"));
 
         while (true) {
-            System.out.println("\n=== KÜTÜPHANE OTOMASYON SİSTEMİ ===");
-            System.out.println("1- Kullanıcı Girişi");
-            System.out.println("2- Kütüphaneci Girişi");
-            System.out.println("3- Kullanıcı Kayıt Ol");
-            System.out.println("0- Çıkış");
-            System.out.print("Seçiminiz: ");
+            System.out.println("\n=== Libary  System ===");
+            System.out.println("1- User Login");
+            System.out.println("2- Libarian Login");
+            System.out.println("3- User Register");
+            System.out.println("0- Exit");
+            System.out.print("input: ");
             int secim = scanner.nextInt();
             scanner.nextLine();
 
             switch (secim) {
                 case 1 -> {
-                    System.out.print("E-posta: ");
+                    System.out.print("email: ");
                     String email = scanner.nextLine();
-                    System.out.print("Şifre: ");
+                    System.out.print("password: ");
                     String password = scanner.nextLine();
 
                     Optional<User> girisYapan = users.stream()
@@ -41,14 +41,14 @@ public class Main {
                     if (girisYapan.isPresent()) {
                         userMenu(scanner, girisYapan.get(), userService);
                     } else {
-                        System.out.println("Kullanıcı bulunamadı.");
+                        System.out.println("User Not Found.");
                     }
                 }
 
                 case 2 -> {
-                    System.out.print("E-posta: ");
+                    System.out.print("email: ");
                     String email = scanner.nextLine();
-                    System.out.print("Şifre: ");
+                    System.out.print("password: ");
                     String password = scanner.nextLine();
 
                     Optional<Librarian> girisYapan = librarians.stream()
@@ -58,30 +58,30 @@ public class Main {
                     if (girisYapan.isPresent()) {
                         librarianMenu(scanner, girisYapan.get(), librarianService);
                     } else {
-                        System.out.println("Kütüphaneci bulunamadı.");
+                        System.out.println("Libarian Not bulunamadı.");
                     }
                 }
 
                 case 3 -> {
-                    System.out.print("Ad: ");
+                    System.out.print("Name: ");
                     String ad = scanner.nextLine();
-                    System.out.print("Soyad: ");
+                    System.out.print("Surname: ");
                     String soyad = scanner.nextLine();
-                    System.out.print("E-posta: ");
+                    System.out.print("Email: ");
                     String email = scanner.nextLine();
-                    System.out.print("Şifre: ");
+                    System.out.print("Password: ");
                     String sifre = scanner.nextLine();
 
                     users.add(new User(ad, soyad, email, sifre));
-                    System.out.println("Kayıt başarılı.");
+                    System.out.println("Register is successful.");
                 }
 
                 case 0 -> {
-                    System.out.println("Çıkılıyor...");
+                    System.out.println("Log out is successful...");
                     return;
                 }
 
-                default -> System.out.println("Geçersiz seçim.");
+                default -> System.out.println("Invalid choice.");
             }
         }
     }
@@ -89,37 +89,37 @@ public class Main {
     // Kullanıcı işlemleri menüsü
     private static void userMenu(Scanner scanner, User user, UserService userService) {
         while (true) {
-            System.out.println("\n-- Kullanıcı Paneli --");
-            System.out.println("1- Kitap Ara");
-            System.out.println("2- Kitap Al");
-            System.out.println("3- Kitap İade Et");
-            System.out.println("4- Ödünç Aldıklarımı Görüntüle");
-            System.out.println("0- Geri Dön");
+            System.out.println("\n-- User Panel --");
+            System.out.println("1- Search Book");
+            System.out.println("2- Rent Book");
+            System.out.println("3- Return Book");
+            System.out.println("4- View Books");
+            System.out.println("0- Return");
             int secim = scanner.nextInt();
             scanner.nextLine();
 
             switch (secim) {
                 case 1 -> {
-                    System.out.print("Kitap başlığı: ");
+                    System.out.print("Book Title: ");
                     String title = scanner.nextLine();
                     userService.searchBooks(title);
                 }
                 case 2 -> {
-                    System.out.print("Alınacak kitap ID: ");
+                    System.out.print("Book Title: ");
                     String bookName = scanner.nextLine();
                     userService.rentBook(user, bookName);
                 }
                 case 3 -> {
-                    System.out.print("İade edilecek kitap ID: ");
+                    System.out.print("Book Title: ");
                     String bookName = scanner.nextLine();
                     userService.returnBook(user, bookName);
                 }
                 case 4 -> {
-                    System.out.println("-- Ödünç Aldıkların --");
+                    System.out.println("-- Borrowed Books --");
                     user.getBorrowedBooks().forEach(System.out::println);
                 }
                 case 0 -> { return; }
-                default -> System.out.println("Geçersiz seçim.");
+                default -> System.out.println("Invalid Choice.");
             }
         }
     }
@@ -127,41 +127,41 @@ public class Main {
     // Kütüphaneci işlemleri menüsü
     private static void librarianMenu(Scanner scanner, Librarian librarian, LibrarianService librarianService) {
         while (true) {
-            System.out.println("\n-- Kütüphaneci Paneli --");
-            System.out.println("1- Kitap Ekle");
-            System.out.println("2- Kitap Sil");
-            System.out.println("3- Kitap Güncelle");
-            System.out.println("4- Tüm Kitapları Listele");
-            System.out.println("0- Geri Dön");
+            System.out.println("\n-- Librarian Panel --");
+            System.out.println("1- Add Book");
+            System.out.println("2- Delete Book");
+            System.out.println("3- Upate Book");
+            System.out.println("4- View All Books");
+            System.out.println("0- Return");
             int secim = scanner.nextInt();
             scanner.nextLine();
 
             switch (secim) {
                 case 1 -> {
-                    System.out.print("Başlık: ");
+                    System.out.print("Title: ");
                     String title = scanner.nextLine();
-                    System.out.print("Yazar: ");
+                    System.out.print("Author: ");
                     String author = scanner.nextLine();
                     librarianService.addBook(librarian, title, author);
                 }
                 case 2 -> {
-                    System.out.print("Silinecek kitap ID: ");
+                    System.out.print("Book Name: ");
                     String bookName = scanner.nextLine();
                     librarianService.deleteBook(librarian, bookName);
                 }
                 case 3 -> {
-                    System.out.print("Güncellenecek kitap ID: ");
+                    System.out.print("Book Name: ");
                     int id = scanner.nextInt();
                     scanner.nextLine();
-                    System.out.print("Yeni başlık: ");
+                    System.out.print("New Title: ");
                     String title = scanner.nextLine();
-                    System.out.print("Yeni yazar: ");
+                    System.out.print("New Author: ");
                     String author = scanner.nextLine();
                     librarianService.updateBook(librarian,title, author,id);
                 }
                 case 4 -> librarianService.listBooks(librarian);
                 case 0 -> { return; }
-                default -> System.out.println("Geçersiz seçim.");
+                default -> System.out.println("Invalid Choice.");
             }
         }
     }

@@ -35,6 +35,13 @@ public class UserService {
     }
 
     public void searchBooks(String bookName) {
-        libraryService.getBookByName(bookName);
+        Book found  = libraryService.getBookByName(bookName);
+        if (found != null) {
+            System.out.println(found);
+        }
+        else {
+            System.out.println("Book Not Found");
+        }
+
     }
 }

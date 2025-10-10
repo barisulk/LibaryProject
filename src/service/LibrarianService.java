@@ -35,7 +35,7 @@ public class LibrarianService {
         if(librarian == null) {
             System.out.println("unauthorized transaction");
         }
-        libraryService.getAllBooks();
+        libraryService.getAllBooks().forEach(System.out::println);
     }
 }
 

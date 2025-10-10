@@ -12,6 +12,16 @@ public class Book {
         this.setBookAuthor(bookAuthor);
     }
 
+    @Override
+    public String toString() {
+        return "Book{" +
+                "bookId=" + bookId +
+                ", bookName='" + bookName + '\'' +
+                ", bookAuthor='" + bookAuthor + '\'' +
+                ", isAvailable=" + isAvailable +
+                '}';
+    }
+
     public int getBookId() {
         return bookId;
     }
@@ -43,4 +53,6 @@ public class Book {
     public void setAvailable(boolean available) {
         isAvailable = available;
     }
+
+
 }
